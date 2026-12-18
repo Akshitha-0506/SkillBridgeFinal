@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Career Digital Twin, Teams, Challenge Arena &amp; Interview Simulator | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">CAREER ARENA &amp; TWIN</div>
+      <nav class="side-links">
+        <a href="#" data-dashboard-link>◫ &nbsp; Dashboard</a>
+        <a href="skill-intelligence.html">◈ &nbsp; Skill DNA &amp; Proofs</a>
+        <a class="active" href="career-arena.html">✦ &nbsp; Career Twin &amp; Arena</a>
+        <a href="collaboration-hub.html">⌁ &nbsp; Passport &amp; Marketplace</a>
+        <a href="analytics.html">▥ &nbsp; Live Analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Career Digital Twin · AI Teams · Challenge Arena · AI Interview Simulator</span>
+        <div class="profile-mini"><span class="profile-dot">U</span><strong data-user-name>User</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">Phase 2 · Simulation, Teams &amp; Challenges</span>
+            <h1>Career Digital Twin, Teams, Challenge Arena &amp; Interview Lab</h1>
+            <p>Compare future career paths, build complementary AI teams, solve real company problems, and practice evaluated interviews.</p>
+          </div>
+        </div>
+
+        <section class="panel" id="digital-twin-panel" data-student-only>
+          <div class="panel-head"><h3>2. Future Career Digital Twin</h3><span class="badge">Live readiness simulation</span></div>
+          <div class="toolbar">
+            <select id="twin-career-select" class="search-input" style="max-width:280px">
+              <option>Java Developer</option>
+              <option>AI Engineer</option>
+              <option>Data Analyst</option>
+              <option>Python Developer</option>
+              <option>Full Stack Developer</option>
+              <option>Cloud Engineer</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="simulate-twin-btn">Simulate career path</button>
+          </div>
+          <div id="twin-selected-box"></div>
+          <h4 style="margin:16px 0 10px">Compare alternative career paths</h4>
+          <div id="twin-compare-grid" class="feature-cards-grid"></div>
+        </section>
+
+        <section class="panel" id="challenge-arena-panel">
+          <div class="panel-head"><h3>4. Industry Problem Challenge Arena</h3><span class="badge">Real-world company challenges</span></div>
+          <form id="challenge-create-form" class="data-form hidden" data-company-only style="margin-bottom:18px">
+            <div class="field"><label>Challenge title</label><input name="title" placeholder="e.g. Build Real-Time Fraud Detector" required></div>
+            <div class="field"><label>Domain</label><input name="domain" placeholder="e.g. FinTech / Cloud / AI" required></div>
+            <div class="field"><label>Required skills</label><input name="requiredSkills" placeholder="Java, SQL, Python" required></div>
+            <div class="field"><label>Submission deadline</label><input name="deadline" type="date" required></div>
+            <div class="field"><label>Reward / Fast-track</label><input name="prizeOrReward" placeholder="e.g. Pre-placement interview + ₹50,000"></div>
+            <div class="field wide"><label>Problem statement</label><textarea name="problemStatement" rows="3" required></textarea></div>
+            <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Publish challenge</button></div>
+            <div data-message class="notice hidden wide"></div>
+          </form>
+          <div id="challenges-list" class="empty">Loading industry challenges…</div>
+        </section>
+
+        <section class="panel" id="team-formation-panel" data-student-only>
+          <div class="panel-head"><h3>5. AI Team Formation</h3><span class="badge">Complementary skill matching</span></div>
+          <div class="dash-columns">
+            <div>
+              <h4>Recommended complementary peers</h4>
+              <div id="team-peers-list" class="empty">Finding complementary teammates…</div>
+            </div>
+            <div>
+              <h4>Create team &amp; send invitations</h4>
+              <form id="team-create-form" class="data-form">
+                <div class="field"><label>Team name</label><input name="teamName" required></div>
+                <div class="field"><label>Project topic</label><input name="projectTopic" required></div>
+                <div class="field wide"><label>Needed roles</label><input name="neededRoles" placeholder="Backend, UI/UX, Database"></div>
+                <div class="field wide"><label>Invite recommended peers (hold Ctrl to select multiple)</label>
+                  <select name="inviteeStudentIds" id="team-invitees-select" multiple style="min-height:95px"></select></div>
+                <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Create team &amp; send invites</button></div>
+                <div data-message class="notice hidden wide"></div>
+              </form>
+              <div id="teams-invitations-list" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="interview-sim-panel" data-student-only>
+          <div class="panel-head"><h3>8. AI Interview Simulator</h3><span class="badge">Evaluated practice &amp; readiness score</span></div>
+          <div class="toolbar">
+            <input id="sim-role" class="search-input" value="Software Engineer" placeholder="Target role">
+            <select id="sim-category" class="search-input" style="max-width:200px">
+              <option value="TECHNICAL">Technical Round</option>
+              <option value="HR">HR Behavioral</option>
+              <option value="COMPANY">Company-Specific</option>
+              <option value="ROLE">Role-Based</option>
+            </select>
+            <input id="sim-company" class="search-input" placeholder="Company focus (optional)">
+            <button type="button" class="btn btn-primary btn-sm" id="load-sim-questions">Start practice round</button>
+          </div>
+          <form id="sim-form" class="hidden" style="margin-top:12px">
+            <div id="sim-questions-container"></div>
+            <button type="submit" class="btn btn-primary">Evaluate my answers</button>
+          </form>
+          <div id="sim-result-box" style="margin-top:14px"></div>
+          <h4 style="margin:18px 0 8px">Interview practice history</h4>
+          <div id="sim-history-list" class="empty">Loading interview history…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/career-arena.js"></script>
+</body>
+</html>

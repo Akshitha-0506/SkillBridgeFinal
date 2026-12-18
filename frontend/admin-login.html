@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Login | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <aside class="auth-aside">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="auth-aside-body">
+        <span class="eyebrow" style="color:#a9c2ff" data-aside-eyebrow>Platform administration</span>
+        <h1 data-aside-title>Govern the entire academic–industry ecosystem.</h1>
+        <p data-aside-copy>Audit user accounts, oversee colleges and employers, verify student profiles, monitor virtual classes, and broadcast portal announcements.</p>
+        <div class="auth-ai-preview">
+          <img src="assets/avatars/college-1.jpg" alt="Admin profile preview" class="auth-ai-avatar" data-aside-avatar>
+          <div>
+            <span class="auth-ai-badge">Platform Admin</span>
+            <strong data-aside-profile-title>Central Portal Governance</strong>
+            <small data-aside-profile-note>Platform analytics, account oversight, verification audit &amp; broadcast controls</small>
+          </div>
+        </div>
+        <div class="auth-avatar-strip" aria-label="AI generated profile photos">
+          <img src="assets/avatars/student-1.jpg" alt="AI student avatar 1">
+          <img src="assets/avatars/student-2.jpg" alt="AI student avatar 2">
+          <img src="assets/avatars/student-3.jpg" alt="AI student avatar 3">
+          <img src="assets/avatars/student-4.jpg" alt="AI student avatar 4">
+          <img src="assets/avatars/college-1.jpg" alt="AI college avatar">
+          <img src="assets/avatars/company-1.jpg" alt="AI company avatar">
+        </div>
+      </div>
+      <span>Academic–Industry Collaboration Portal</span>
+    </aside>
+    <section class="auth-content">
+      <div class="auth-card">
+        <a class="text-link" href="index.html">← Back to home</a>
+        <div class="role-switcher" role="tablist" aria-label="Select account type">
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role-tab="student">Student</button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role-tab="college">College</button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role-tab="company">Company</button>
+          <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role-tab="admin">Admin</button>
+        </div>
+        <div class="auth-card-head">
+          <img src="assets/avatars/college-1.jpg" alt="Admin portrait" class="auth-card-avatar" data-card-avatar>
+          <div>
+            <h2 data-form-title>Admin sign in</h2>
+            <p data-form-subtitle>Access central SkillBridge administration.</p>
+          </div>
+        </div>
+        <form data-auth-form data-mode="login" data-role="admin" novalidate>
+          <div class="field">
+            <label for="email" data-email-label>Admin email</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@demo.nxtgen.invalid" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          </div>
+          <div data-message class="notice hidden"></div>
+          <button class="btn btn-primary" type="submit" style="width:100%" data-submit-label>Sign in to Admin</button>
+        </form>
+        <div class="demo-fill-bar">
+          <span>Demo accounts:</span>
+          <button type="button" class="demo-fill-btn" data-demo-fill>View all demo accounts</button>
+        </div>
+        <p class="hidden" style="margin-top:16px"><a class="text-link" href="#" data-register-link></a></p>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Company Portal | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="COMPANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">COMPANY PORTAL</div>
+      <nav class="side-links">
+        <a class="active" href="company-dashboard.html">◫ &nbsp; Overview</a>
+        <a href="#profile">◈ &nbsp; Company profile</a>
+        <a href="#company-funnel">▥ &nbsp; Hiring funnel</a>
+        <a href="#eligible-talent">✓ &nbsp; Eligible students</a>
+        <a href="#applications">☷ &nbsp; Candidate applications</a>
+        <a href="#interviews">◷ &nbsp; Schedule interviews</a>
+        <a href="#posted-opportunities">↗ &nbsp; Job &amp; internship posts</a>
+        <a href="#requirements">✦ &nbsp; Required skills</a>
+        <a href="#virtual-classes">▶ &nbsp; Virtual classes &amp; learning</a>
+        <a href="#candidates">♙ &nbsp; Talent search</a>
+        <a href="internships.html">Internships &amp; stipends</a>
+        <a href="placements.html">Campus drives &amp; vacancies</a>
+        <a href="analytics.html">▥ &nbsp; Placement analytics</a>
+        <a href="skill-intelligence.html">✓ &nbsp; Verify Skill Proofs</a>
+        <a href="career-arena.html">◈ &nbsp; Challenge Arena</a>
+        <a href="collaboration-hub.html">⌁ &nbsp; Reality Tracker &amp; Marketplace</a>
+        <a href="assessments.html">✦ &nbsp; Candidate assessments</a>
+        <a href="applications.html">☷ &nbsp; Applications &amp; alerts</a>
+        <a href="#ai-assistant">✧ &nbsp; AI assistant</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Company recruitment workspace</span>
+        <div class="profile-mini"><span class="profile-dot">C</span><strong data-user-name>Company</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div><span class="eyebrow">Talent &amp; Campus Recruitment</span><h1>Welcome, <span data-heading-name>Company</span></h1>
+            <p>Post jobs &amp; internships with eligibility rules, auto-match candidates, schedule interviews, and publish results.</p></div>
+          <div class="action-inline">
+            <a class="btn btn-outline" href="placements.html">Post job vacancy</a>
+            <a class="btn btn-primary" href="internships.html">Post internship</a>
+          </div>
+        </div>
+
+        <section class="panel profile-overview" id="profile">
+          <div class="panel-head"><h3>Company profile</h3><span class="badge">Your organization</span></div>
+          <div data-profile-card><div class="empty">Loading company profile…</div></div>
+        </section>
+
+        <div class="stats-grid" data-stats></div>
+
+        <section class="feature-cards-grid" aria-label="Employer analytics &amp; assessment modules">
+          <article class="feature-tile"><span class="badge">Hiring Intelligence</span><h3>Advanced placement analytics</h3><p>Track recruitment conversion stages, package bands, and talent skill availability.</p><a class="btn btn-primary btn-sm" href="analytics.html">Open analytics →</a></article>
+          <article class="feature-tile"><span class="badge">Verified Talent</span><h3>Candidate assessment scores</h3><p>Review aptitude, DSA coding, and verified skill results across applicants.</p><a class="btn btn-primary btn-sm" href="assessments.html">View assessments →</a></article>
+          <article class="feature-tile"><span class="badge">Auto Eligibility</span><h3>Instant eligible candidate matching</h3><p>Auto-filter students by CGPA, backlogs, skills, certifications, branch &amp; batch.</p><a class="btn btn-outline btn-sm" href="#eligible-talent">Check eligible list →</a></article>
+        </section>
+
+        <section class="panel" id="company-funnel">
+          <div class="panel-head"><h3>Recruitment funnel</h3><span class="badge">Live MySQL applications</span></div>
+          <div id="company-funnel-chart" class="metric-bars"></div>
+        </section>
+
+        <section class="panel" id="eligible-talent">
+          <div class="panel-head"><h3>Automatically identified eligible students</h3><span class="badge">CGPA · Backlogs · Skills · Branch · Batch</span></div>
+          <div class="toolbar">
+            <select id="eligible-opportunity-select" class="search-input" style="max-width:420px"><option value="">Select a posted job or internship…</option></select>
+            <button type="button" class="btn btn-primary btn-sm" id="load-eligible-btn">Find eligible students</button>
+          </div>
+          <div id="eligible-students-list" class="empty">Select any posted vacancy or internship to auto-identify eligible students from MySQL.</div>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="requirements">
+            <div class="panel-head"><h3>Required skills</h3><a class="text-link" href="analytics.html">Demand analytics →</a></div>
+            <form id="required-skill-form" class="data-form">
+              <div class="field"><label>Skill</label><input name="name" placeholder="e.g. Spring Boot" required></div>
+              <div class="field"><label>Category</label><select name="category"><option value="TECHNICAL">Technical</option><option value="SOFT">Soft skill</option></select></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Add requirement</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="required-skill-list" class="chips" style="margin-top:18px"></div>
+          </section>
+          <section class="panel" id="candidates">
+            <div class="panel-head"><h3>Search student directory</h3><span class="badge">Paginated search</span></div>
+            <div class="toolbar"><input class="search-input" id="candidate-search" placeholder="Name, college, branch or skill"></div>
+            <div id="candidate-results" class="empty">Search for student profiles.</div>
+            <div id="candidate-pagination"></div>
+          </section>
+        </div>
+
+        <section class="panel" id="applications">
+          <div class="panel-head"><h3>Candidate applications &amp; placement results</h3><a class="text-link" href="applications.html">Review all →</a></div>
+          <div id="recent-applications" class="empty">Loading applications…</div>
+          <div id="company-app-pagination"></div>
+        </section>
+
+        <section class="panel" id="interviews">
+          <div class="panel-head"><h3>Schedule &amp; manage interviews</h3><span class="badge">Auto-notifies candidate</span></div>
+          <div class="dash-columns">
+            <form id="interview-form" class="data-form">
+              <div class="field wide"><label>Candidate application</label><select name="applicationId" id="interview-app-select" required></select></div>
+              <div class="field"><label>Interview round</label><input name="roundName" placeholder="e.g. Technical Round 1" required></div>
+              <div class="field"><label>Date &amp; time</label><input name="scheduledAt" type="datetime-local" required></div>
+              <div class="field"><label>Mode</label><select name="mode"><option value="ONLINE">Online</option><option value="ONSITE">Onsite</option></select></div>
+              <div class="field"><label>Meeting link / Venue</label><input name="locationOrLink" placeholder="https://meet.example or Campus Hall B"></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Schedule interview</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="interview-list" class="empty">Loading scheduled interviews…</div>
+          </div>
+        </section>
+
+        <section class="panel" id="virtual-classes">
+          <div class="panel-head"><h3>Virtual Classes &amp; Skill Learning</h3><span class="badge">Add · Update · Attendance</span></div>
+          <div id="virtual-classes-manager"></div>
+        </section>
+
+        <section class="panel" id="posted-opportunities">
+          <div class="panel-head"><h3>Posted jobs and internships</h3><a class="text-link" href="placements.html">Manage opportunities →</a></div>
+          <div id="company-opportunities" class="empty">Loading posted opportunities…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="profile-editor" class="profile-editor" aria-labelledby="profile-editor-title">
+    <div class="profile-editor-inner"><div class="profile-editor-head"><h2 id="profile-editor-title">Edit company profile</h2></div>
+      <form id="profile-editor-form"></form></div>
+  </dialog>
+  <script src="js/main.js"></script>
+  <script src="js/company.js"></script>
+  <script src="js/virtual-classes.js"></script>
+  <script src="js/profile-dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student 360° Portal | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="STUDENT">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">STUDENT 360° PORTAL</div>
+      <nav class="side-links">
+        <a class="active" href="student-dashboard.html">◫ &nbsp; 360° Overview</a>
+        <a href="#profile">♙ &nbsp; My profile &amp; portfolio</a>
+        <a href="#academic-progress">◌ &nbsp; Semester SGPA &amp; CGPA</a>
+        <a href="#my-skills">✦ &nbsp; Technical &amp; soft skills</a>
+        <a href="#virtual-classes">▶ &nbsp; Virtual classes &amp; learning</a>
+        <a href="skill-mapping.html">⌁ &nbsp; AI skill recommendations</a>
+        <a href="skill-intelligence.html">◈ &nbsp; Skill DNA &amp; Radar</a>
+        <a href="career-arena.html">✦ &nbsp; Career Twin &amp; Arena</a>
+        <a href="collaboration-hub.html">✓ &nbsp; Skill Passport &amp; Tracker</a>
+        <a href="assessments.html#resume-analyzer">▤ &nbsp; Resume analyzer (ATS)</a>
+        <a href="assessments.html#online-assessments">✓ &nbsp; Aptitude &amp; coding tests</a>
+        <a href="#portfolio-records">♧ &nbsp; Projects, certs &amp; exams</a>
+        <a href="#od-leaves">◷ &nbsp; OD / leave &amp; mentoring</a>
+        <a href="external-jobs.html">◈ &nbsp; External job portals</a>
+        <a href="internships.html">↗ &nbsp; Internships</a>
+        <a href="placements.html">◎ &nbsp; Company vacancies</a>
+        <a href="applications.html">☷ &nbsp; Applications &amp; alerts</a>
+        <a href="analytics.html">▥ &nbsp; Placement analytics</a>
+        <a href="#ai-assistant">✧ &nbsp; AI assistant</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Student 360° workspace</span>
+        <div class="profile-mini"><span class="profile-dot">S</span><strong data-user-name>Student</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div><span class="eyebrow">360° Career &amp; Academic Profile</span><h1>Welcome, <span data-heading-name>Student</span></h1>
+            <p data-student-meta>Build skills, track semester performance, and explore matched opportunities.</p></div>
+          <div class="action-inline no-print">
+            <button type="button" class="btn btn-outline" id="print-portfolio-btn">Print digital portfolio</button>
+            <a class="btn btn-primary" href="skill-mapping.html">AI skill roadmap →</a>
+          </div>
+        </div>
+
+        <section class="panel profile-overview" id="profile">
+          <div class="panel-head"><h3>Your profile</h3><span class="badge" id="verification-badge">Verification pending</span></div>
+          <div data-profile-card><div class="empty">Loading your profile…</div></div>
+          <div id="profile-skill-classes-summary" style="margin-top:16px"></div>
+        </section>
+
+        <div class="stats-grid" data-stats></div>
+
+        <section class="feature-cards-grid no-print" aria-label="AI career &amp; assessment modules">
+          <article class="feature-tile"><span class="badge">AI Recommendations</span><h3>Personalized skill roadmap</h3><p>See high-demand skills ranked for your branch and add them in one click.</p><a class="btn btn-primary btn-sm" href="skill-mapping.html">Open skill AI →</a></article>
+          <article class="feature-tile"><span class="badge">Resume &amp; Coding Lab</span><h3>Resume ATS, skill &amp; coding tests</h3><p>Analyze your resume, verify skill badges, and take aptitude &amp; coding exams.</p><a class="btn btn-primary btn-sm" href="assessments.html">Launch lab →</a></article>
+          <article class="feature-tile"><span class="badge">External Job Portals</span><h3>LinkedIn · Indeed · Naukri</h3><p>Browse off-campus jobs &amp; internships ranked by AI skill match and track applications.</p><a class="btn btn-primary btn-sm" href="external-jobs.html">Explore portals →</a></article>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="student-analytics">
+            <div class="panel-head"><h3>Readiness snapshot</h3><span class="badge">Live MySQL metrics</span></div>
+            <div id="student-readiness-chart" class="metric-bars"></div>
+          </section>
+          <section class="panel" id="academic-progress">
+            <div class="panel-head"><h3>Semester-wise SGPA / CGPA trend</h3><span class="badge">Auto-recalculates CGPA</span></div>
+            <div id="semester-chart"></div>
+            <form id="academic-form" class="data-form no-print" style="margin-top:14px">
+              <div class="field"><label>Semester (1–10)</label><input name="semester" type="number" min="1" max="10" required></div>
+              <div class="field"><label>SGPA / CGPA</label><input name="cgpa" type="number" step="0.01" min="0" max="10" required></div>
+              <div class="field"><label>Attendance %</label><input name="attendancePercentage" type="number" step="0.1" min="0" max="100" required></div>
+              <div class="field"><label>Backlogs</label><input name="backlogs" type="number" min="0" max="30" value="0" required></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Save semester record</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+          </section>
+        </div>
+
+        <div class="dash-columns">
+          <section class="panel" id="my-skills">
+            <div class="panel-head"><h3>Technical &amp; communication skills</h3><span class="badge">Keep your profile current</span></div>
+            <form id="student-skill-form" class="data-form no-print">
+              <div class="field"><label>Skill name</label><input name="name" placeholder="e.g. Java" required></div>
+              <div class="field"><label>Category</label><select name="category"><option value="TECHNICAL">Technical</option><option value="SOFT">Communication / Soft</option></select></div>
+              <div class="field"><label>Proficiency</label><select name="proficiency"><option>BEGINNER</option><option selected>INTERMEDIATE</option><option>ADVANCED</option></select></div>
+              <div class="field" style="align-self:end"><button class="btn btn-primary btn-sm">Add skill</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="skill-list" class="chips" style="margin-top:18px"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Skill match &amp; AI recommendations</h3><a class="text-link" href="skill-mapping.html">Details →</a></div>
+            <div class="mapping-score" id="match-score">—%</div>
+            <p>Based on your skills and company requirements.</p><div id="missing-skills"></div>
+          </section>
+        </div>
+
+        <section class="panel" id="virtual-classes">
+          <div class="panel-head"><h3>Virtual Classes &amp; Skill Learning</h3><span class="badge" id="skill-classes-badge">Upcoming · Ongoing · Completed</span></div>
+          <div class="vc-skill-pills" id="vc-skill-filter-pills" role="group" aria-label="Filter by skill">
+            <button type="button" class="vc-pill active" data-vc-skill="">All skills</button>
+            <button type="button" class="vc-pill" data-vc-skill="Java">Java</button>
+            <button type="button" class="vc-pill" data-vc-skill="Python">Python</button>
+            <button type="button" class="vc-pill" data-vc-skill="JavaScript">JavaScript</button>
+            <button type="button" class="vc-pill" data-vc-skill="HTML">HTML</button>
+            <button type="button" class="vc-pill" data-vc-skill="CSS">CSS</button>
+            <button type="button" class="vc-pill" data-vc-skill="AI">AI</button>
+            <button type="button" class="vc-pill" data-vc-skill="Machine Learning">Machine Learning</button>
+            <button type="button" class="vc-pill" data-vc-skill="SQL">SQL</button>
+            <button type="button" class="vc-pill" data-vc-skill="Cloud Computing">Cloud Computing</button>
+          </div>
+          <div class="toolbar">
+            <input id="skill-class-search" class="search-input" placeholder="Search class name, instructor, skill, or organization…">
+            <select id="vc-status-filter" class="search-input" style="max-width:200px">
+              <option value="">All statuses</option>
+              <option value="ONGOING">Ongoing (Live)</option>
+              <option value="UPCOMING">Upcoming</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+          <div id="student-skill-classes-list" class="empty">Loading virtual classes…</div>
+        </section>
+
+        <section class="panel" id="portfolio-records">
+          <div class="panel-head"><h3>Projects, certifications, courses &amp; competitive exams</h3><span class="badge">Digital portfolio</span></div>
+          <div class="dash-columns">
+            <div>
+              <h4>Projects</h4>
+              <form id="project-form" class="data-form no-print">
+                <div class="field"><label>Project title</label><input name="title" required></div>
+                <div class="field"><label>Technologies</label><input name="technologies" placeholder="Java, React, MySQL"></div>
+                <div class="field wide"><label>Summary</label><textarea name="summary" rows="2" required></textarea></div>
+                <div class="wide"><button class="btn btn-primary btn-sm">Add project</button></div>
+                <div data-message class="notice hidden wide"></div>
+              </form>
+              <div id="project-list" style="margin-top:12px"></div>
+            </div>
+            <div>
+              <h4>Certifications</h4>
+              <form id="cert-form" class="data-form no-print">
+                <div class="field"><label>Certification title</label><input name="title" required></div>
+                <div class="field"><label>Issuer</label><input name="issuer" required></div>
+                <div class="wide"><button class="btn btn-primary btn-sm">Add certification</button></div>
+                <div data-message class="notice hidden wide"></div>
+              </form>
+              <div id="cert-list" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+          <h4>Competitive exams, higher education, courses &amp; achievements</h4>
+          <form id="achievement-form" class="data-form no-print">
+            <div class="field"><label>Title</label><input name="title" placeholder="e.g. GATE CS, GRE, AWS Course, Hackathon Winner" required></div>
+            <div class="field"><label>Category</label><select name="category">
+              <option value="COMPETITIVE_EXAM">Competitive Exam Prep</option>
+              <option value="HIGHER_EDUCATION">Higher Education Application</option>
+              <option value="COURSE">Completed Course</option>
+              <option value="HACKATHON">Hackathon</option>
+              <option value="AWARD">Award / Achievement</option>
+            </select></div>
+            <div class="field"><label>Organization / University</label><input name="organization"></div>
+            <div class="field"><label>Score / Rank / Status</label><input name="scoreOrRank" placeholder="e.g. 98 percentile / Applied"></div>
+            <div class="wide"><button class="btn btn-primary btn-sm">Save record</button></div>
+            <div data-message class="notice hidden wide"></div>
+          </form>
+          <div id="achievement-list" style="margin-top:12px"></div>
+        </section>
+
+        <div class="dash-columns" id="od-leaves">
+          <section class="panel">
+            <div class="panel-head"><h3>OD &amp; leave requests</h3><span class="badge">College approval</span></div>
+            <form id="leave-form" class="data-form no-print">
+              <div class="field"><label>Type</label><select name="requestType"><option value="OD">On Duty (OD)</option><option value="LEAVE">Leave</option></select></div>
+              <div class="field"><label>From date</label><input name="fromDate" type="date" required></div>
+              <div class="field"><label>To date</label><input name="toDate" type="date" required></div>
+              <div class="field"><label>Reason</label><input name="reason" placeholder="Internship interview / hackathon" required></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Submit request</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="student-leaves-list" style="margin-top:12px"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Scheduled interviews &amp; faculty mentoring</h3></div>
+            <div id="student-interviews-list"></div>
+            <div id="student-mentoring-list" style="margin-top:12px"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Recent applications &amp; placement history</h3><a class="text-link" href="applications.html">View all →</a></div>
+          <div id="recent-applications" class="empty">Loading your application activity…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="profile-editor" class="profile-editor" aria-labelledby="profile-editor-title">
+    <div class="profile-editor-inner"><div class="profile-editor-head"><h2 id="profile-editor-title">Edit your profile</h2></div>
+      <form id="profile-editor-form"></form></div>
+  </dialog>
+  <script src="js/main.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/profile-dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

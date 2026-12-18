@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkillBridge Live Performance Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/rama.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="directory.html?role=college">Colleges</a><a href="directory.html?role=student">Students</a><a href="directory.html?role=company">Companies</a><a href="login.html">Sign in</a></nav>
+    <span class="badge" id="data-source-badge">Connecting to MySQL…</span>
+  </div></header>
+  <main class="container dashboard-page">
+    <div class="page-header"><span class="eyebrow">Placement intelligence</span><h1 style="font-size:2.55rem">Live Performance Dashboard</h1><p id="dashboard-subtitle">Automatically calculated from MySQL database records.</p></div>
+    <div class="stats-grid" id="rama-stats"></div>
+    <div class="dash-columns">
+      <section class="panel"><div class="panel-head"><div><h3>Department-wise placement comparison</h3><span class="muted">Live database distribution</span></div></div><div id="department-chart" class="bar-chart"></div></section>
+      <section class="panel"><div class="panel-head"><div><h3>Students placed vs. not placed</h3><span class="muted">Placement status breakdown</span></div></div><div id="placement-chart"></div><div class="placement-note" id="placement-note"></div></section>
+    </div>
+    <div class="dash-columns">
+      <section class="panel"><div class="panel-head"><div><h3>Skill-wise student distribution</h3><span class="muted">Top recorded skills</span></div></div><div id="skill-dist-chart" class="bar-chart"></div></section>
+      <section class="panel"><div class="panel-head"><div><h3>Semester-wise academic performance</h3><span class="muted">Average CGPA progression</span></div></div><div id="semester-trend-chart"></div></section>
+    </div>
+    <section class="panel"><div class="panel-head"><div><h3>Company openings</h3><span class="muted">Live employer postings</span></div><a class="text-link" href="login.html?role=company">Company portal →</a></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Industry</th><th>Active openings</th><th>Location</th></tr></thead><tbody id="company-rows"></tbody></table></div></section>
+    <section class="panel quick-links"><a class="btn btn-primary" href="login.html">Sign in to workspace</a><a class="btn btn-outline" href="directory.html?role=college">Browse colleges</a><a class="btn btn-outline" href="directory.html?role=student">Explore students</a></section>
+  </main>
+  <footer class="site-footer"><div class="container">SkillBridge Academic–Industry Collaboration Portal</div></footer>
+  <script src="js/main.js"></script><script src="js/demo-data.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>

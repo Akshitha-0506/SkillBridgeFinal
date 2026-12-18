@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Community Directories | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+    <nav class="nav-links"><a data-dashboard-link href="#">Dashboard</a><a href="internships.html">Internships</a><a href="placements.html">Placements</a><a href="applications.html">Applications</a></nav>
+    <button class="btn btn-outline" data-logout>Sign out</button>
+  </div></header>
+  <main class="container">
+    <div class="page-header"><span class="eyebrow">Academic and industry network</span><h1 style="font-size:2.4rem">Community directories</h1><p>Browse registered colleges, employers and—if you are a college or company—student profiles.</p></div>
+    <div class="stats-grid" id="directory-stats"></div>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Colleges</h3><span class="muted">Institution profiles</span></div><input class="search-input" id="college-search" placeholder="Search colleges"></div>
+      <div id="college-list" class="directory-cards"><div class="empty">Loading colleges…</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Companies</h3><span class="muted">Industry profiles</span></div><input class="search-input" id="company-search" placeholder="Search companies"></div>
+      <div id="company-list" class="directory-cards"><div class="empty">Loading companies…</div></div>
+    </section>
+    <section class="panel hidden" id="students-panel">
+      <div class="panel-head"><div><h3>Student profiles</h3><span class="muted" id="students-subtitle">Profiles visible to colleges and companies</span></div><input class="search-input" id="students-search" placeholder="Search name, college, branch or skill"></div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>College</th><th>Branch / year</th><th>Skills</th><th>Match</th></tr></thead><tbody id="student-rows"><tr><td class="empty" colspan="5">Loading profiles…</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script src="js/main.js"></script><script src="js/directories.js"></script>
+</body>
+</html>

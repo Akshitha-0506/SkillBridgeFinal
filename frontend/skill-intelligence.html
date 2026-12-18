@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Skill DNA, Gap Repair &amp; Opportunity Radar | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">SKILL INTELLIGENCE</div>
+      <nav class="side-links">
+        <a href="#" data-dashboard-link>◫ &nbsp; Dashboard</a>
+        <a class="active" href="skill-intelligence.html">◈ &nbsp; Skill DNA &amp; Proofs</a>
+        <a href="career-arena.html">✦ &nbsp; Career Twin &amp; Arena</a>
+        <a href="collaboration-hub.html">⌁ &nbsp; Passport &amp; Marketplace</a>
+        <a href="analytics.html">▥ &nbsp; Live Analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">AI Skill DNA · Skill Gap Repair · Proof Verification · Opportunity Radar</span>
+        <div class="profile-mini"><span class="profile-dot">U</span><strong data-user-name>User</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">Phase 1 · Intelligent Skill Engine</span>
+            <h1>AI Skill DNA, Proof Verification &amp; Opportunity Radar</h1>
+            <p>Dynamic skill fingerprint, practical proof verification, personalized gap repair plans, and multi-factor opportunity matching.</p>
+          </div>
+        </div>
+
+        <section class="panel" id="skill-dna-panel" data-student-only>
+          <div class="panel-head"><h3>1. AI Skill DNA Fingerprint</h3><span class="badge" id="dna-score-badge">DNA Index</span></div>
+          <div class="dash-columns">
+            <div id="skill-dna-radar"></div>
+            <div>
+              <div class="stats-grid" id="dna-stats" style="grid-template-columns:repeat(2,1fr)"></div>
+              <div id="dna-strengths-weaknesses"></div>
+              <div id="dna-skill-bars" class="metric-bars" style="margin-top:14px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="skill-repair-panel" data-student-only>
+          <div class="panel-head"><h3>6. Smart Skill Gap Repair</h3><span class="badge">Auto-updating weekly plan</span></div>
+          <form id="repair-create-form" class="toolbar">
+            <input name="skillName" class="search-input" placeholder="Generate learning plan for any skill (e.g. Spring Boot, Docker)" required>
+            <button type="submit" class="btn btn-primary btn-sm">Create plan</button>
+          </form>
+          <div id="repair-plans-list" class="empty">Loading personalized skill gap repair plans…</div>
+        </section>
+
+        <section class="panel" id="skill-proof-panel">
+          <div class="panel-head"><h3>3. Proof-of-Skill Verification</h3><span class="badge" id="proof-role-badge">Evidence &amp; Badges</span></div>
+          <div class="dash-columns">
+            <form id="proof-submit-form" class="data-form" data-student-only>
+              <div class="field"><label>Skill name</label><input name="skillName" placeholder="e.g. Java, React, SQL" required></div>
+              <div class="field"><label>Proof type</label><select name="proofType">
+                <option value="PROJECT">Project</option>
+                <option value="GITHUB">GitHub Repository</option>
+                <option value="CERTIFICATE">Certificate</option>
+                <option value="ASSIGNMENT">Technical Assignment</option>
+                <option value="DEMO">Project Demo</option>
+              </select></div>
+              <div class="field"><label>Evidence title</label><input name="title" placeholder="e.g. Spring Boot REST Inventory API" required></div>
+              <div class="field"><label>Evidence URL (HTTPS)</label><input name="evidenceUrl" type="url" placeholder="https://github.com/..."></div>
+              <div class="field wide"><label>What does this prove?</label><textarea name="description" rows="3" required></textarea></div>
+              <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Submit evidence for verification</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="proof-list" class="empty">Loading skill verification proofs…</div>
+          </div>
+        </section>
+
+        <section class="panel" id="opportunity-radar-panel" data-student-only>
+          <div class="panel-head"><h3>7. Opportunity Radar</h3><span class="badge">Personalized match explanations</span></div>
+          <form id="radar-filter-form" class="toolbar">
+            <input id="radar-interests" class="search-input" placeholder="Interests (e.g. Java, Cloud, Analytics)">
+            <input id="radar-location" class="search-input" placeholder="Preferred location (e.g. Hyderabad, Bengaluru)">
+            <button type="submit" class="btn btn-primary btn-sm">Scan opportunities</button>
+          </form>
+          <div id="radar-results" class="empty">Scanning internships and jobs against your Skill DNA…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/skill-intelligence.js"></script>
+</body>
+</html>

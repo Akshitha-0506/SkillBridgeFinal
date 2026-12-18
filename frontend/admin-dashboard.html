@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Platform Admin Dashboard | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ADMIN">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">PLATFORM ADMIN</div>
+      <nav class="side-links">
+        <a class="active" href="admin-dashboard.html">◫ &nbsp; Overview</a>
+        <a href="#users">♙ &nbsp; User accounts</a>
+        <a href="#colleges">▤ &nbsp; Colleges overview</a>
+        <a href="#companies">◈ &nbsp; Companies &amp; hiring</a>
+        <a href="#students">✓ &nbsp; Student verification</a>
+        <a href="#opportunities">↗ &nbsp; Jobs &amp; internships</a>
+        <a href="#virtual-classes">▶ &nbsp; Virtual classes monitor</a>
+        <a href="#broadcast">🔔 &nbsp; Broadcast notices</a>
+        <a href="#imports">⇪ &nbsp; Bulk import logs</a>
+        <a href="dashboard.html">▥ &nbsp; Live public analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Central platform administration &amp; governance</span>
+        <div class="profile-mini"><span class="profile-dot">A</span><strong data-user-name>Admin</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">Central Administration</span>
+            <h1>Welcome, <span data-heading-name>Platform Administrator</span></h1>
+            <p>Monitor colleges, students, employers, virtual learning classes, and live MySQL platform health in real time.</p>
+          </div>
+          <div class="action-inline">
+            <button type="button" class="btn btn-primary" id="refresh-admin-btn">Refresh live data</button>
+            <button type="button" class="btn btn-outline" id="admin-remove-demo-btn">Remove demo data</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="admin-stats"></div>
+
+        <div class="dash-columns">
+          <section class="panel" id="dept-analytics">
+            <div class="panel-head"><h3>Platform department placement breakdown</h3><span class="badge">Live MySQL</span></div>
+            <div id="admin-dept-chart" class="metric-bars"><div class="empty">Loading department breakdown…</div></div>
+          </section>
+          <section class="panel" id="broadcast">
+            <div class="panel-head"><h3>Broadcast system announcement</h3><span class="badge">Real-time notifications</span></div>
+            <form id="broadcast-form" class="data-form">
+              <div class="field wide">
+                <label for="broadcast-target">Target audience</label>
+                <select id="broadcast-target" name="targetRole" required>
+                  <option value="ALL">All platform users</option>
+                  <option value="STUDENT">Students only</option>
+                  <option value="COLLEGE">Colleges only</option>
+                  <option value="COMPANY">Companies only</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="broadcast-message">Announcement message</label>
+                <textarea id="broadcast-message" name="message" placeholder="e.g. Scheduled placement drive readiness review opens Monday 10:00 AM." required></textarea>
+              </div>
+              <div class="wide"><button type="submit" class="btn btn-primary btn-sm">Send announcement</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+          </section>
+        </div>
+
+        <section class="panel" id="users">
+          <div class="panel-head"><h3>User accounts directory</h3><span class="badge">All portal roles</span></div>
+          <div class="toolbar">
+            <input class="search-input" id="admin-user-search" placeholder="Search email, name, or organization…">
+            <select class="search-input" id="admin-user-role" style="max-width:210px">
+              <option value="">All roles</option>
+              <option value="ADMIN">Admin</option>
+              <option value="COLLEGE">College</option>
+              <option value="STUDENT">Student</option>
+              <option value="COMPANY">Company</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Organization / Branch</th><th>Type</th></tr></thead>
+              <tbody id="admin-users-rows"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody>
+            </table>
+          </div>
+          <div id="admin-users-pagination"></div>
+        </section>
+
+        <section class="panel" id="students">
+          <div class="panel-head"><h3>Student verification audit</h3><span class="badge">Cross-campus governance</span></div>
+          <div class="toolbar">
+            <input class="search-input" id="admin-student-search" placeholder="Search student name, roll no, college or branch…">
+            <select class="search-input" id="admin-student-status" style="max-width:210px">
+              <option value="">All verification states</option>
+              <option value="PENDING">Pending</option>
+              <option value="VERIFIED">Verified</option>
+              <option value="FLAGGED">Flagged</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>College</th><th>Branch</th><th>CGPA</th><th>Verification</th><th>Placement</th><th>Actions</th></tr></thead>
+              <tbody id="admin-students-rows"><tr><td colspan="7" class="empty">Loading students…</td></tr></tbody>
+            </table>
+          </div>
+          <div id="admin-students-pagination"></div>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="colleges">
+            <div class="panel-head"><h3>Colleges overview</h3><span class="badge">Institutions</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>College</th><th>University</th><th>Students</th><th>Placed</th><th>Avg CGPA</th></tr></thead>
+                <tbody id="admin-colleges-rows"><tr><td colspan="5" class="empty">Loading colleges…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="companies">
+            <div class="panel-head"><h3>Companies &amp; recruitment</h3><span class="badge">Industry partners</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Company</th><th>Industry</th><th>Jobs</th><th>Internships</th><th>Applications</th></tr></thead>
+                <tbody id="admin-companies-rows"><tr><td colspan="5" class="empty">Loading companies…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" id="opportunities">
+          <div class="panel-head"><h3>Active jobs &amp; internships monitor</h3><span class="badge">Marketplace oversight</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Type</th><th>Title</th><th>Company</th><th>Package / Stipend</th><th>Location / Duration</th><th>Deadline</th></tr></thead>
+              <tbody id="admin-opportunities-rows"><tr><td colspan="6" class="empty">Loading opportunities…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="virtual-classes">
+            <div class="panel-head"><h3>Virtual classes monitor</h3><span class="badge">Colleges &amp; Companies</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Class</th><th>Host</th><th>Skill</th><th>Status</th><th>Enrolled / Attended</th></tr></thead>
+                <tbody id="admin-classes-rows"><tr><td colspan="5" class="empty">Loading virtual classes…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="imports">
+            <div class="panel-head"><h3>Recent bulk import logs</h3><span class="badge">Data management</span></div>
+            <div id="admin-imports-list" class="empty">Loading import logs…</div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

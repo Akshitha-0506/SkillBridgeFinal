@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Advanced Placement Analytics | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">PLACEMENT INTELLIGENCE</div>
+      <nav class="side-links">
+        <a href="#" data-dashboard-link>◫ &nbsp; Dashboard</a>
+        <a class="active" href="analytics.html">▥ &nbsp; Placement analytics</a>
+        <a href="assessments.html">✦ &nbsp; Assessments &amp; scores</a>
+        <a href="internships.html">↗ &nbsp; Internships</a>
+        <a href="placements.html">◎ &nbsp; Placements</a>
+        <a href="applications.html">☷ &nbsp; Applications</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Live MySQL placement &amp; performance analytics</span>
+        <div class="profile-mini"><span class="profile-dot">A</span><strong data-user-name>Analytics</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">Real-Time Placement Intelligence</span>
+            <h1>Automatic Performance &amp; Placement Analytics</h1>
+            <p>Live metrics recalculated automatically from MySQL across students, companies, packages, departments, skills, and semesters.</p>
+          </div>
+          <button class="btn btn-outline" type="button" id="refresh-analytics">Refresh metrics</button>
+        </div>
+
+        <div class="stats-grid" id="analytics-kpis"></div>
+
+        <div class="dash-columns">
+          <section class="panel">
+            <div class="panel-head"><h3>Placed vs. Not Placed</h3><span class="badge">Live donut chart</span></div>
+            <div id="analytics-placed-donut"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Semester-wise academic performance</h3><span class="badge">Average SGPA / CGPA</span></div>
+            <div id="analytics-semester-line"></div>
+          </section>
+        </div>
+
+        <div class="dash-columns">
+          <section class="panel">
+            <div class="panel-head"><h3>Recruitment conversion funnel</h3><span class="badge">Stage breakdown</span></div>
+            <div id="analytics-funnel" class="metric-bars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>CTC package distribution</h3><span class="badge">Active placement roles</span></div>
+            <div id="analytics-packages" class="metric-bars"></div>
+          </section>
+        </div>
+
+        <div class="dash-columns">
+          <section class="panel">
+            <div class="panel-head"><h3>Skill-wise student distribution</h3><span class="badge">Top skills in MySQL</span></div>
+            <div id="analytics-skill-dist" class="metric-bars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Skill demand vs. student supply gap</h3><span class="badge">Industry readiness</span></div>
+            <div id="analytics-skill-gap" class="metric-bars"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Department-wise placement comparison</h3><span class="badge">Placement % &amp; CGPA</span></div>
+          <div id="analytics-branches" class="empty">Loading branch analytics…</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Verified skills, Challenge Arena &amp; Future Skill Demand Estimates</h3><span class="badge">Live MySQL + Estimates</span></div>
+          <div id="analytics-innovation-summary" class="stats-grid" style="margin-bottom:14px"></div>
+          <div id="analytics-curriculum-alerts"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

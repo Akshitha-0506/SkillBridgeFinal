@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Passport, Reality Tracker, Mentorship &amp; Marketplace | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">PASSPORT &amp; COLLABORATION</div>
+      <nav class="side-links">
+        <a href="#" data-dashboard-link>◫ &nbsp; Dashboard</a>
+        <a href="skill-intelligence.html">◈ &nbsp; Skill DNA &amp; Proofs</a>
+        <a href="career-arena.html">✦ &nbsp; Career Twin &amp; Arena</a>
+        <a class="active" href="collaboration-hub.html">⌁ &nbsp; Passport &amp; Marketplace</a>
+        <a href="#curriculum-demand-panel">▥ &nbsp; Curriculum &amp; Demand AI</a>
+        <a href="analytics.html">◎ &nbsp; Live Analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Lifetime Skill Passport · Internship Tracker · Reverse Mentorship · Marketplace</span>
+        <div class="profile-mini"><span class="profile-dot">U</span><strong data-user-name>User</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">Phases 3 &amp; 4 · Portfolio, Mentorship &amp; Curriculum</span>
+            <h1>Lifetime Skill Passport, Reality Tracker &amp; Collaboration Hub</h1>
+            <p>Verified lifetime portfolio, weekly internship milestones, reverse mentorship, college–company marketplace, and curriculum intelligence.</p>
+          </div>
+          <div class="action-inline no-print" data-student-only>
+            <button type="button" class="btn btn-outline btn-sm" id="run-refresh-alerts-btn">Check skill refresh alerts</button>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-passport-link-btn">Copy share link</button>
+            <button type="button" class="btn btn-primary btn-sm" id="export-passport-pdf-btn">Export PDF</button>
+          </div>
+        </div>
+
+        <section class="panel" id="passport-panel">
+          <div class="panel-head"><h3>9. Lifetime Skill Passport</h3><span class="badge" id="passport-badge">Verified portfolio</span></div>
+          <div id="passport-content" class="empty">Loading lifetime skill passport…</div>
+        </section>
+
+        <section class="panel no-print" id="reality-tracker-panel" data-auth-only>
+          <div class="panel-head"><h3>11. Internship Reality Tracker</h3><span class="badge" id="milestone-summary-badge">Weekly milestones</span></div>
+          <div class="dash-columns">
+            <div>
+              <form id="milestone-submit-form" class="data-form hidden" data-student-only>
+                <div class="field wide"><label>Internship application</label><select name="applicationId" id="milestone-app-select" required></select></div>
+                <div class="field"><label>Week #</label><input name="weekNumber" type="number" min="1" max="52" value="1" required></div>
+                <div class="field"><label>Milestone title</label><input name="title" placeholder="e.g. REST API Module" required></div>
+                <div class="field wide"><label>Artifact / PR URL</label><input name="artifactUrl" type="url" placeholder="https://github.com/..."></div>
+                <div class="field wide"><label>Weekly report</label><textarea name="reportText" rows="2" required></textarea></div>
+                <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Submit weekly report</button></div>
+                <div data-message class="notice hidden wide"></div>
+              </form>
+              <form id="milestone-assign-form" class="data-form hidden" data-company-only>
+                <div class="field"><label>Student</label><select name="studentId" id="milestone-student-select" required></select></div>
+                <div class="field"><label>Week #</label><input name="weekNumber" type="number" min="1" max="52" value="1" required></div>
+                <div class="field wide"><label>Milestone title</label><input name="title" required></div>
+                <div class="field wide"><label>Mentor task instructions</label><textarea name="mentorTask" rows="2" required></textarea></div>
+                <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Assign mentor task</button></div>
+                <div data-message class="notice hidden wide"></div>
+              </form>
+            </div>
+            <div id="milestones-list" class="empty">Loading internship milestones…</div>
+          </div>
+        </section>
+
+        <section class="panel no-print" id="reverse-mentoring-panel" data-auth-only>
+          <div class="panel-head"><h3>14. Reverse Mentorship</h3><span class="badge">Student demos &amp; industry sessions</span></div>
+          <div class="dash-columns">
+            <form id="reverse-mentoring-form" class="data-form">
+              <div class="field"><label>Session type</label><select name="direction">
+                <option value="STUDENT_DEMO">Student Emerging-Tech Demo</option>
+                <option value="INDUSTRY_MENTOR">Industry Mentorship / Tech Session</option>
+              </select></div>
+              <div class="field"><label>Scheduled date &amp; time</label><input name="scheduledAt" type="datetime-local" required></div>
+              <div class="field wide"><label>Session topic</label><input name="topic" placeholder="e.g. GenAI Prompt Engineering / Cloud Architecture" required></div>
+              <div class="field wide"><label>Agenda / Notes</label><textarea name="notes" rows="2"></textarea></div>
+              <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Schedule session</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="reverse-mentoring-list" class="empty">Loading reverse mentorship sessions…</div>
+          </div>
+        </section>
+
+        <section class="panel no-print" id="marketplace-panel" data-auth-only>
+          <div class="panel-head"><h3>15. College–Company Collaboration Marketplace</h3><span class="badge">Projects · Research · Sponsorships</span></div>
+          <form id="proposal-form" class="data-form hidden" data-college-only style="margin-bottom:18px">
+            <div class="field"><label>Proposal type</label><select name="proposalType">
+              <option value="PROJECT">Student Project</option>
+              <option value="RESEARCH">Research Idea</option>
+              <option value="INNOVATION">Innovation Proposal</option>
+              <option value="EXPERTISE">Technical Expertise</option>
+            </select></div>
+            <div class="field"><label>Domain</label><input name="domain" placeholder="e.g. AI / IoT / FinTech" required></div>
+            <div class="field"><label>Title</label><input name="title" required></div>
+            <div class="field"><label>Support requested</label><input name="requiredSupport" placeholder="e.g. Sponsorship, Mentors, Internships"></div>
+            <div class="field wide"><label>Proposal summary</label><textarea name="summary" rows="2" required></textarea></div>
+            <div class="wide"><button class="btn btn-primary btn-sm" type="submit">Publish proposal</button></div>
+            <div data-message class="notice hidden wide"></div>
+          </form>
+          <div id="marketplace-proposals" class="empty">Loading marketplace proposals…</div>
+          <h4 style="margin:18px 0 8px">Collaboration requests &amp; tracking</h4>
+          <div id="marketplace-requests" class="empty">No collaboration requests yet.</div>
+        </section>
+
+        <section class="panel no-print" id="curriculum-demand-panel" data-auth-only>
+          <div class="panel-head"><h3>10 &amp; 12. Smart Curriculum Alerts &amp; Future Skill Demand Predictor</h3><span class="badge" id="demand-estimate-badge">Portal-data estimates</span></div>
+          <p class="muted" id="demand-estimate-note"></p>
+          <div class="dash-columns">
+            <div id="demand-predictor-bars" class="metric-bars"></div>
+            <div id="curriculum-dept-gaps"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/collaboration-hub.js"></script>
+</body>
+</html>

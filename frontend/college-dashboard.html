@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>College Admin Portal | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="COLLEGE">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">COLLEGE ADMIN PORTAL</div>
+      <nav class="side-links">
+        <a class="active" href="college-dashboard.html">◫ &nbsp; Overview</a>
+        <a href="#profile">▤ &nbsp; College profile</a>
+        <a href="#students">♙ &nbsp; Students &amp; verification</a>
+        <a href="#faculty">★ &nbsp; Faculty &amp; mentors</a>
+        <a href="#leaves">◷ &nbsp; OD &amp; leave approvals</a>
+        <a href="#mentoring">✎ &nbsp; Mentoring records</a>
+        <a href="#virtual-classes">▶ &nbsp; Virtual classes &amp; learning</a>
+        <a href="#bulk-import">⇪ &nbsp; Excel / CSV import</a>
+        <a href="#erp-integration">⌁ &nbsp; ERP integration</a>
+        <a href="#college-rankings">◎ &nbsp; College rankings</a>
+        <a href="analytics.html">▥ &nbsp; Placement analytics</a>
+        <a href="skill-intelligence.html">✓ &nbsp; Verify Skill Proofs</a>
+        <a href="collaboration-hub.html">⌁ &nbsp; Marketplace &amp; Curriculum</a>
+        <a href="assessments.html">✦ &nbsp; Student assessments</a>
+        <a href="applications.html">☷ &nbsp; Applications &amp; alerts</a>
+        <a href="#ai-assistant">✧ &nbsp; AI assistant</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">College administration &amp; TPO portal</span>
+        <div class="profile-mini"><span class="profile-dot">C</span><strong data-user-name>College</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div><span class="eyebrow">Campus &amp; TPO Administration</span><h1>Welcome, <span data-heading-name>College</span></h1>
+            <p>Automated student records, background verification, attendance, mentoring, bulk imports, and live placement analytics.</p></div>
+          <div class="action-inline">
+            <a class="btn btn-primary" href="#bulk-import">Import Excel / CSV</a>
+            <button type="button" class="btn btn-outline" id="remove-demo-btn">Remove demo data</button>
+          </div>
+        </div>
+
+        <section class="panel profile-overview" id="profile">
+          <div class="panel-head"><h3>College profile</h3><span class="badge">Institution overview</span></div>
+          <div data-profile-card><div class="empty">Loading college profile…</div></div>
+        </section>
+
+        <div class="stats-grid" data-stats></div>
+
+        <section class="feature-cards-grid" aria-label="College analytics &amp; assessment modules">
+          <article class="feature-tile"><span class="badge">Placement Intelligence</span><h3>Advanced placement analytics</h3><p>Inspect branch conversion funnels, CTC package bands, and skill supply-demand gaps.</p><a class="btn btn-primary btn-sm" href="analytics.html">Open analytics →</a></article>
+          <article class="feature-tile"><span class="badge">Student Assessments</span><h3>Aptitude &amp; coding scores</h3><p>Monitor student readiness scores across online aptitude, coding, and skill checks.</p><a class="btn btn-primary btn-sm" href="assessments.html">View scores →</a></article>
+          <article class="feature-tile"><span class="badge">Automated Data Import</span><h3>Bulk CSV / Excel sync</h3><p>Validate, deduplicate, and save student &amp; academic records directly into MySQL.</p><a class="btn btn-outline btn-sm" href="#bulk-import">Upload sheet →</a></article>
+        </section>
+
+        <section class="panel" id="college-performance">
+          <div class="panel-head"><h3>Department performance &amp; skill gap</h3><span class="badge">Calculated from MySQL records</span></div>
+          <div id="college-performance-chart" class="metric-bars"></div>
+        </section>
+
+        <section class="panel" id="students">
+          <div class="panel-head"><h3>Student directory, verification &amp; attendance</h3><span class="badge">Paginated MySQL records</span></div>
+          <div class="toolbar">
+            <input class="search-input" id="student-search" placeholder="Search students, roll no, branch or skill…">
+            <select class="search-input" id="student-branch-filter" style="max-width:240px"><option value="">All branches</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Department</th><th>Year</th><th>CGPA</th><th>Attendance</th><th>Verification</th><th>Skills &amp; Match</th><th>Actions</th></tr></thead>
+            <tbody id="student-rows"><tr><td colspan="8" class="empty">Loading students…</td></tr></tbody></table></div>
+          <div id="student-pagination"></div>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="faculty">
+            <div class="panel-head"><h3>Faculty &amp; mentor management</h3><span class="badge" id="faculty-count-badge">0 faculty</span></div>
+            <form id="faculty-form" class="data-form">
+              <div class="field"><label>Faculty name</label><input name="name" required></div>
+              <div class="field"><label>Email</label><input name="email" type="email" required></div>
+              <div class="field"><label>Department</label><input name="department" required></div>
+              <div class="field"><label>Designation</label><input name="designation" placeholder="e.g. Associate Professor"></div>
+              <div class="field wide"><label>Specialization</label><input name="specialization" placeholder="e.g. AI, Cloud, Placement Mentor"></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Add faculty mentor</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="faculty-list" style="margin-top:16px"></div>
+          </section>
+
+          <section class="panel" id="departments">
+            <div class="panel-head"><h3>Departments</h3></div>
+            <form id="department-form" class="data-form">
+              <div class="field"><label>Department name</label><input name="name" required></div>
+              <div class="field"><label>Description</label><input name="description"></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Add department</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="department-list" style="margin-top:17px"></div>
+          </section>
+        </div>
+
+        <div class="dash-columns">
+          <section class="panel" id="leaves">
+            <div class="panel-head"><h3>OD &amp; leave management</h3><span class="badge">Approve / Reject</span></div>
+            <div id="leave-list" class="empty">Loading OD &amp; leave requests…</div>
+          </section>
+          <section class="panel" id="mentoring">
+            <div class="panel-head"><h3>Faculty mentoring records</h3></div>
+            <form id="mentoring-form" class="data-form">
+              <div class="field"><label>Student</label><select name="studentId" id="mentoring-student-select" required></select></div>
+              <div class="field"><label>Mentor name</label><input name="mentorName" required></div>
+              <div class="field wide"><label>Mentoring notes</label><textarea name="notes" rows="2" required></textarea></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Save mentoring record</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="mentoring-list" style="margin-top:14px"></div>
+          </section>
+        </div>
+
+        <section class="panel" id="bulk-import">
+          <div class="panel-head">
+            <h3>Automatic bulk student data import (Excel .xlsx &amp; CSV)</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="download-csv-template">Download sample CSV</button>
+          </div>
+          <div class="dash-columns">
+            <form id="bulk-import-form">
+              <div class="field"><label for="import-file">Upload .csv or .xlsx student sheet</label>
+                <input id="import-file" type="file" accept=".csv,.xlsx"></div>
+              <div class="field"><label for="import-csv-text">Or paste CSV rows (`fullName,email,rollNumber,branch,year,phone,cgpa,attendance,backlogs,batch`)</label>
+                <textarea id="import-csv-text" rows="5" placeholder="fullName,email,rollNumber,branch,year,phone,cgpa,attendance,backlogs,batch&#10;Ananya Rao,ananya.rao@college.edu,CS2026-01,Computer Science Engineering,3,9876543210,8.9,93,0,2027"></textarea></div>
+              <button class="btn btn-primary" type="submit">Validate &amp; import to MySQL</button>
+              <div id="import-report" style="margin-top:12px"></div>
+            </form>
+            <div>
+              <h4 style="margin-top:0">Recent import logs</h4>
+              <div id="import-logs" class="empty">Loading import history…</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="dash-columns">
+          <section class="panel" id="erp-integration">
+            <div class="panel-head"><h3>External College ERP Integration</h3><span class="badge">Authorized API sync</span></div>
+            <form id="erp-form" class="data-form">
+              <div class="field"><label>ERP provider name</label><input name="providerName" placeholder="e.g. Institutional Campus ERP" required></div>
+              <div class="field"><label>Sync schedule</label><select name="schedule"><option value="MANUAL">Manual</option><option value="HOURLY">Hourly</option><option value="DAILY">Daily</option></select></div>
+              <div class="field wide"><label>Authorized ERP API endpoint (HTTPS)</label><input name="apiEndpoint" type="url" placeholder="https://erp.college.edu/api/students" required></div>
+              <div class="wide"><button class="btn btn-primary btn-sm">Test &amp; save ERP sync</button></div>
+              <div data-message class="notice hidden wide"></div>
+            </form>
+            <div id="erp-status-list" style="margin-top:14px"></div>
+          </section>
+
+          <section class="panel" id="college-rankings">
+            <div class="panel-head"><h3>College performance ranking</h3><span class="badge">Live MySQL comparison</span></div>
+            <div id="ranking-list" class="empty">Calculating rankings…</div>
+          </section>
+        </div>
+
+        <section class="panel" id="virtual-classes">
+          <div class="panel-head"><h3>Virtual Classes &amp; Skill Learning</h3><span class="badge">Add · Update · Attendance</span></div>
+          <div id="virtual-classes-manager"></div>
+        </section>
+
+        <section class="panel" id="placement-outcomes">
+          <div class="panel-head"><h3>Student placement outcomes (TPO &amp; Placement Cell)</h3><a class="text-link" href="applications.html">View activity →</a></div>
+          <div id="college-applications" class="empty">Loading placement activity…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="profile-editor" class="profile-editor" aria-labelledby="profile-editor-title">
+    <div class="profile-editor-inner"><div class="profile-editor-head"><h2 id="profile-editor-title">Edit college profile</h2></div>
+      <form id="profile-editor-form"></form></div>
+  </dialog>
+  <script src="js/main.js"></script>
+  <script src="js/college.js"></script>
+  <script src="js/virtual-classes.js"></script>
+  <script src="js/profile-dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

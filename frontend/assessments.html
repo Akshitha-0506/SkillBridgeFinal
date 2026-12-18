@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resume Analysis, Skill &amp; Coding Assessments | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="ANY">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">CAREER &amp; ASSESSMENTS</div>
+      <nav class="side-links">
+        <a href="#" data-dashboard-link>◫ &nbsp; Dashboard</a>
+        <a href="#resume-analyzer" data-student-only>▤ &nbsp; Automated resume analysis</a>
+        <a href="#skill-assessment" data-student-only>✓ &nbsp; Skill assessment matrix</a>
+        <a class="active" href="#online-assessments">✦ &nbsp; Aptitude &amp; coding tests</a>
+        <a href="skill-mapping.html" data-student-only>⌁ &nbsp; AI skill recommendations</a>
+        <a href="external-jobs.html" data-student-only>◈ &nbsp; External job portals</a>
+        <a href="analytics.html">▥ &nbsp; Placement analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">Resume AI, skill matrix &amp; live assessments</span>
+        <div class="profile-mini"><span class="profile-dot">U</span><strong data-user-name>User</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">AI Career &amp; Assessment Lab</span>
+            <h1>Resume Analysis, Skill Matrix &amp; Coding Tests</h1>
+            <p>Analyze your resume against ATS benchmarks, verify your skill readiness, and complete online aptitude &amp; coding assessments.</p>
+          </div>
+        </div>
+
+        <section class="panel" id="resume-analyzer" data-student-only>
+          <div class="panel-head">
+            <h3>Automated resume analysis (ATS &amp; AI skill extractor)</h3>
+            <span class="badge">Instant ATS scoring</span>
+          </div>
+          <div class="dash-columns">
+            <form id="resume-form">
+              <div class="field">
+                <label for="target-role">Target role</label>
+                <input id="target-role" name="targetRole" placeholder="e.g. Software Engineer, Data Analyst, Cloud Associate">
+              </div>
+              <div class="field">
+                <label for="resume-file">Upload resume (.txt, .md, .docx) or paste text below</label>
+                <input id="resume-file" type="file" accept=".txt,.md,.docx">
+              </div>
+              <div class="field">
+                <label for="resume-text">Resume content</label>
+                <textarea id="resume-text" name="resumeText" rows="7" placeholder="Paste your resume summary, education, skills, projects, and experience here…"></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" type="submit">Analyze resume</button>
+                <button class="btn btn-outline" type="button" id="sample-resume-btn">Load sample resume</button>
+              </div>
+              <div data-resume-message class="notice hidden"></div>
+            </form>
+            <div id="resume-results" class="empty">Submit or upload your resume to view your ATS score, detected skills, and improvement checklist.</div>
+          </div>
+        </section>
+
+        <section class="panel" id="skill-assessment" data-student-only>
+          <div class="panel-head">
+            <h3>Advanced student skill assessment</h3>
+            <span class="badge" id="skill-index-badge">Readiness index</span>
+          </div>
+          <div class="stats-grid" id="skill-matrix-stats"></div>
+          <div id="skill-matrix-list" class="metric-bars"></div>
+          <div id="skill-verify-box" style="margin-top:20px"></div>
+        </section>
+
+        <section class="panel" id="online-assessments">
+          <div class="panel-head">
+            <h3>Online aptitude &amp; coding assessments</h3>
+            <span class="badge" id="timer-badge">Ready</span>
+          </div>
+          <div id="assessment-catalog" class="feature-cards-grid"></div>
+          <div id="assessment-runner" class="hidden" style="margin-top:18px"></div>
+        </section>
+
+        <section class="panel" id="assessment-history">
+          <div class="panel-head">
+            <h3>Assessment results &amp; history</h3>
+            <span class="badge">Verified scores</span>
+          </div>
+          <div id="attempts-list" class="empty">Loading assessment history…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/assessments.js"></script>
+</body>
+</html>

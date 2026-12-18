@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore fictional SkillBridge college, student and company demo profiles.">
+  <title>SkillBridge Community Directory</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/rama.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="directory.html?role=college">Colleges</a><a href="directory.html?role=student">Students</a><a href="directory.html?role=company">Companies</a><a href="dashboard.html">Analytics</a></nav>
+    <a class="btn btn-outline" href="student-login.html">Sign in</a>
+  </div></header>
+  <main class="container directory-page">
+    <div class="page-header"><span class="eyebrow">SkillBridge community</span><h1 class="directory-title">Explore the network</h1><p id="directory-description">Browse preloaded fictional demonstration profiles.</p></div>
+    <div class="role-tabs" aria-label="Directory type">
+      <a href="directory.html?role=college" data-role-link="college">Colleges</a>
+      <a href="directory.html?role=student" data-role-link="student">Students</a>
+      <a href="directory.html?role=company" data-role-link="company">Companies</a>
+    </div>
+    <div class="stats-grid" id="directory-stats"></div>
+    <section class="panel">
+      <div class="directory-toolbar">
+        <label class="sr-only" for="directory-search">Search profiles</label>
+        <input class="search-input" id="directory-search" type="search" placeholder="Search by name, location or skill">
+        <label class="sr-only" for="filter-primary">Filter profiles</label><select class="search-input" id="filter-primary"></select>
+        <label class="sr-only" for="filter-secondary">Additional filter</label><select class="search-input" id="filter-secondary"></select>
+      </div>
+      <div class="directory-cards rama-cards" id="directory-cards"></div>
+    </section>
+    <p class="demo-disclaimer">All student profiles, contacts, vacancies, eligibility details and company listings are fictional illustrations. Contact emails use the reserved <code>.example</code> domain. No official affiliation is implied.</p>
+  </main>
+  <dialog class="profile-modal" id="profile-modal" aria-labelledby="modal-title"><div class="modal-content"><button class="modal-close" type="button" aria-label="Close profile">×</button><div id="modal-body"></div></div></dialog>
+  <footer class="site-footer"><div class="container">© 2026 SkillBridge · Fictional demonstration data</div></footer>
+  <script src="js/demo-data.js"></script><script src="js/public-directory.js"></script>
+</body>
+</html>

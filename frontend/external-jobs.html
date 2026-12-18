@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>External Job Portals | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout" data-dashboard="STUDENT">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+      <div class="sidebar-label">EXTERNAL JOB PORTALS</div>
+      <nav class="side-links">
+        <a href="student-dashboard.html">◫ &nbsp; Overview</a>
+        <a href="skill-mapping.html">⌁ &nbsp; AI skill recommendations</a>
+        <a href="assessments.html">✦ &nbsp; Resume &amp; assessments</a>
+        <a class="active" href="external-jobs.html">◈ &nbsp; External job portals</a>
+        <a href="internships.html">↗ &nbsp; Internships</a>
+        <a href="placements.html">◎ &nbsp; Company vacancies</a>
+        <a href="applications.html">☷ &nbsp; Applications &amp; alerts</a>
+        <a href="analytics.html">▥ &nbsp; Placement analytics</a>
+      </nav>
+      <div class="side-bottom"><button class="btn btn-outline" data-logout style="width:100%">Sign out</button></div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-top">
+        <button class="btn btn-outline mobile-menu" data-menu aria-label="Open navigation">☰</button>
+        <span class="muted">LinkedIn · Indeed · Naukri · Internshala</span>
+        <div class="profile-mini"><span class="profile-dot">S</span><strong data-user-name>Student</strong></div>
+      </header>
+      <div class="dash-body">
+        <div class="dash-heading">
+          <div>
+            <span class="eyebrow">External Job Portal Integration</span>
+            <h1>Unified External Job &amp; Internship Feed</h1>
+            <p>Browse aggregated roles across LinkedIn, Indeed, Naukri, and Internshala ranked by your AI skill match.</p>
+          </div>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <input id="ext-search" class="search-input" placeholder="Search role, company, location or skill…">
+            <select id="ext-source" class="search-input" style="max-width:180px">
+              <option value="">All portals</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Indeed">Indeed</option>
+              <option value="Naukri">Naukri</option>
+              <option value="Internshala">Internshala</option>
+            </select>
+            <select id="ext-type" class="search-input" style="max-width:170px">
+              <option value="">Jobs &amp; Internships</option>
+              <option value="Job">Full-time Jobs</option>
+              <option value="Internship">Internships</option>
+            </select>
+          </div>
+          <div id="external-jobs-list" class="empty">Loading external portal opportunities…</div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Tracked external applications</h3><span class="badge" id="tracked-count-badge">0 tracked</span></div>
+          <div id="tracked-jobs-list" class="empty">No external jobs tracked yet.</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/external-jobs.js"></script>
+</body>
+</html>

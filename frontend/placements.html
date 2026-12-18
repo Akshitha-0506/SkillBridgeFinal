@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Placements | SkillBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> SkillBridge</a>
+    <nav class="nav-links"><a href="#" data-dashboard-link>Dashboard</a><a href="skill-mapping.html">Skill mapping</a><a href="internships.html">Internships</a><a href="applications.html">Applications</a><a href="analytics.html">Analytics</a></nav>
+    <button class="btn btn-outline" data-logout>Sign out</button>
+  </div></header>
+  <main class="container">
+    <div class="page-header"><span class="eyebrow">Start your career</span><h1 style="font-size:2.4rem">Placement opportunities</h1><p>Explore open roles and check qualifications, branches, CGPA/backlog eligibility and application deadlines.</p></div>
+    <section id="create-opportunity" class="panel hidden">
+      <div class="panel-head"><h3>Post a placement vacancy</h3><span class="badge">Auto-notifies eligible students</span></div>
+      <form id="opportunity-form" class="data-form">
+        <div class="field"><label>Job title</label><input name="title" required></div>
+        <div class="field"><label>Required skills (comma separated)</label><input name="requiredSkills" placeholder="Java, REST API, SQL" required></div>
+        <div class="field"><label>Qualification</label><input name="qualification" placeholder="e.g. B.Tech / Bachelor's degree" required></div>
+        <div class="field"><label>Eligible branches (comma separated)</label><input name="eligibleBranches" placeholder="Computer Science, IT" required></div>
+        <div class="field"><label>Salary package</label><input name="salaryPackage" placeholder="e.g. 8 LPA" required></div>
+        <div class="field"><label>Job location</label><input name="location" required></div>
+        <div class="field"><label>Minimum CGPA (0–10)</label><input name="minCgpa" type="number" step="0.1" min="0" max="10" placeholder="e.g. 7.0"></div>
+        <div class="field"><label>Max active backlogs</label><input name="maxBacklogs" type="number" min="0" max="20" value="0"></div>
+        <div class="field"><label>Graduation year</label><input name="graduationYear" type="number" min="2024" max="2035" placeholder="e.g. 2027"></div>
+        <div class="field"><label>Application deadline</label><input name="deadline" type="date" required></div>
+        <div class="field wide"><label>Description</label><textarea name="description" required></textarea></div>
+        <div class="wide"><button class="btn btn-primary">Publish placement &amp; notify eligible students</button></div>
+        <div data-message class="notice hidden wide"></div>
+      </form>
+    </section>
+    <div class="toolbar"><input id="opportunity-search" class="search-input" placeholder="Search title, company, location or skill"></div>
+    <div id="opportunities-list"><div class="empty">Loading opportunities…</div></div>
+  </main>
+  <script src="js/main.js"></script>
+  <script src="js/placements.js"></script>
+</body>
+</html>
